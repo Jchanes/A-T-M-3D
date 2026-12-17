@@ -1,0 +1,31 @@
+ATM (A Todo Motor) es una propuesta de motor grafico en C, diseñado para creación de
+videojuegos de 32 & 64 bits, parecidos a la quinta generación de consolas para juegos de
+quinta a septima generación de videoconsolas.
+
+** Principios de diseño
+	1) Dependencias en una sola dirección
+	2) Un solo dueño de memoria
+	3) Backend abstracto desde el día 1
+	4) Sin "#include" cruzados innecesarios
+	5) Motor grafico independiente del game engine
+	6) Datos contiguos y planos
+	7) Determinismo sobre velocidad
+
+** Diagrama de bloques
+	[[file:untitled_3-p02-2.png][ > ver diagrama de bloques]]
+*** Reglas de dependencia
+		| Modulo   | Puede Incluir      | NO puede incluir               |
+		| =============== | =================  | =============================  |
+		| platform | solo libc + SDL2   | math, res, scene, renderer     |
+		| core     | solo libc          | platform, res, scene, renderer |
+		| res      | core               | scene, renderer, platform      |
+		| gfx      | core + API gráfica | scene, res, platform           |
+		| renderer | core, gfx, res     | platform, scene                |
+		| scene    | core, res          | renderer, gfx, platform        |
+		| app      | todo               | -                              |
+
+		si un modulo inferior necesita algo de uno superioor eso es un bug de
+		arquitectura, no se debe resolver con un include.
+		
+** Flujo de Datos
+	
